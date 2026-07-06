@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oyo-backend
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: oyo-api
+  template:
+    metadata:
+      labels:
+        app: oyo-api
+    spec:
+      containers:
+        - name: fastapi-container
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 8000
+          env:
+            - name: HOTEL_NAME
+              value: {{ .Values.hotel.name | quote }}
+            - name: ROOMS_AVAILABLE
+              value: {{ .Values.hotel.roomsAvailable | quote }}
+            - name: COST_PER_NIGHT
+              value: {{ .Values.hotel.costPerNight | quote }}
