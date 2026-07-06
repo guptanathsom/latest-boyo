@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/your-org/oyo-infra-repo.git'
+    repoURL: "https://github.com/guptanathsom/latest-boyo.git"
     targetRevision: HEAD
     path: hotel-helm-chart
     helm:
